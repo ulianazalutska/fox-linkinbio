@@ -1,0 +1,198 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a1a1a, #000);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* HERO */
+.hero img {
+  width: 100%;
+  max-width: 280px;
+  margin-bottom: 0px;
+  filter: drop-shadow(0 0 15px rgba(255,255,255,0.2));
+}
+
+/* TEXT */
+h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.content {
+  animation: fadeUp 1.2s ease forwards;
+  margin-bottom: 25px;
+}
+
+.content h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+
+  /* background: linear-gradient(90deg, #ffffff, #cfcfcf, #ffffff);
+  background-size: 200% auto;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; */
+
+  animation: shimmer 4s linear infinite;
+}
+
+/* SUBTITLE */
+.subtitle {
+  color: #cfcfcf;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+
+  opacity: 0;
+  animation: fadeUp 1.2s ease forwards;
+  animation-delay: 0.3s;
+}
+
+
+/* CTA */
+.cta {
+  color: #aaa;
+  font-size: 14px;
+
+  opacity: 0;
+  animation: fadeUp 1.2s ease forwards, floatArrow 2s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+/* FADE UP ANIMATION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SHIMMER EFFECT */
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* FLOATING ARROW */
+@keyframes floatArrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* LINKS */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.link .icon {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+/* Glow effect */
+.link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.link:hover::before {
+  opacity: 1;
+}
+
+.link:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* ICONS */
+.link i {
+  font-size: 24px;
+}
+
+/* BRAND COLORS */
+.instagram i { color: #ff4d6d; }
+.tiktok i { color: #00f2ea; }
+.youtube i { color: #ff0000; }
+.pinterest i { color: #e60023; }
+
+/* MOBILE */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+}
+
+/* PARTICLE BACKGROUND */
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Ensure content stays above */
+.container {
+  position: relative;
+  z-index: 1;
+}
